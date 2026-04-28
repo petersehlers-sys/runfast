@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5K under 20 min — Løbeprogram</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #f5f2eb;
+  --ink: #1a1a18;
+  --track: #e8e4da;
+  --accent: #d4401a;
+  --accent2: #2a6e3f;
+  --muted: #8a8478;
+  --card: #fff;
+  --interval-bg: #fff8f6;
+  --interval-border: #d4401a;
+  --rolig-bg: #f4f9f6;
+  --rolig-border: #2a6e3f;
+  --race-bg: #1a1a18;
+  --taper-bg: #f9f7f2;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Barlow', sans-serif;
+  font-weight: 300;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg-number {
+  position: absolute;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 55vw;
+  line-height: 0.85;
+  color: var(--track);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -45%);
+  user-select: none;
+  pointer-events: none;
+  letter-spacing: -0.04em;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 3rem;
+  position: relative;
+  z-index: 10;
+}
+
+.nav-logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--ink); }
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0 3rem;
+  position: relative;
+  z-index: 10;
+}
+
+.hero-eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 1.2rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.2s forwards;
+}
+
+.hero-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(5rem, 14vw, 13rem);
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.4s forwards;
+}
+
+.hero-title em {
+  font-style: normal;
+  color: var(--accent);
+  display: block;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 3rem;
+  margin-top: 3rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.7s forwards;
+}
+
+.hero-stat-value {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.hero-stat-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 0.3rem;
+}
+
+.hero-divider {
+  width: 1px;
+  background: var(--track);
+  align-self: stretch;
+}
+
+.hero-cta {
+  padding: 2rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+  border-top: 1px solid var(--track);
+  opacity: 0;
+  animation: fadeUp 0.8s 1s forwards;
+}
+
+.hero-cta-text {
+  font-size: 0.78rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+.scroll-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.scroll-line {
+  width: 40px;
+  height: 1px;
+  background: var(--muted);
+  animation: scrollLine 2s ease-in-out infinite;
+}
+
+.ticker-wrap {
+  overflow: hidden;
+  background: var(--ink);
+  padding: 0.9rem 0;
+  white-space: nowrap;
+}
+
+.ticker {
+  display: inline-block;
+  animation: ticker 30s linear infinite;
+}
+
+.ticker span {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bg);
+  padding: 0 2.5rem;
+}
+
+.ticker span.accent { color: var(--accent); }
+
+.section {
+  padding: 6rem 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 0.6rem;
+}
+
+.section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 0.92;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  margin-bottom: 3rem;
+}
+
+.progress-strip {
+  display: grid;
+  grid-template-columns: 1fr 60px 1fr;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+  padding: 2rem 2.5rem;
+  background: var(--card);
+  border: 1px solid var(--track);
+}
+
+.progress-time { display: flex; flex-direction: column; }
+
+.time-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 4rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.time-num.goal { color: var(--accent); }
+
+.time-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 0.3rem;
+}
+
+.arrow-icon { text-align: center; font-size: 1.5rem; color: var(--muted); }
+
+.progress-bar-section { margin-bottom: 4rem; }
+
+.pb-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.8rem;
+}
+
+.pb-track { height: 3px; background: var(--track); position: relative; }
+
+.pb-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.pb-fill::after {
+  content: '';
+  position: absolute;
+  right: -4px; top: -4px;
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+}
+
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.tip-card {
+  padding: 1.8rem;
+  border: 1px solid var(--track);
+  background: var(--card);
+}
+
+.tip-icon { font-size: 1.5rem; margin-bottom: 1rem; }
+
+.tip-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.5rem;
+}
+
+.tip-text { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+.program-section { padding: 6rem 3rem; background: var(--ink); color: var(--bg); }
+.program-inner { max-width: 1200px; margin: 0 auto; }
+.program-section .section-label { color: var(--accent); }
+.program-section .section-title { color: var(--bg); }
+
+.phases-container { display: flex; flex-direction: column; gap: 4rem; }
+
+.phase-head {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(245,242,235,0.1);
+}
+
+.phase-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.phase-weeks-label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(245,242,235,0.4); }
+.phase-focus { font-size: 0.82rem; color: rgba(245,242,235,0.5); margin-left: auto; letter-spacing: 0.04em; }
+
+.weeks-list { display: flex; flex-direction: column; gap: 0.5rem; }
+
+.week-item {
+  display: grid;
+  grid-template-columns: 90px 1fr 1fr;
+  gap: 0.8rem;
+  align-items: stretch;
+}
+
+.wk-label {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.5rem 0;
+  border-right: 1px solid rgba(245,242,235,0.08);
+  padding-right: 1rem;
+}
+
+.wk-num { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.8rem; line-height: 1; color: rgba(245,242,235,0.25); }
+.wk-date { font-size: 0.62rem; color: rgba(245,242,235,0.3); letter-spacing: 0.06em; margin-top: 0.2rem; }
+
+.session {
+  padding: 1rem 1.2rem;
+  border-left: 2px solid transparent;
+  background: rgba(245,242,235,0.03);
+  transition: background 0.2s;
+}
+
+.session:hover { background: rgba(245,242,235,0.06); }
+.session.interval { border-left-color: var(--accent); }
+.session.rolig { border-left-color: var(--accent2); }
+.session.race { border-left-color: #ff6b35; background: rgba(255,107,53,0.08); }
+.session.taper { border-left-color: rgba(212,64,26,0.5); }
+
+.session-tag { font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 500; margin-bottom: 0.3rem; }
+.session.interval .session-tag { color: var(--accent); }
+.session.rolig .session-tag { color: #6de89a; }
+.session.race .session-tag { color: #ff6b35; }
+.session.taper .session-tag { color: rgba(212,64,26,0.8); }
+
+.session-main { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--bg); margin-bottom: 0.2rem; }
+.session-detail { font-size: 0.72rem; color: rgba(245,242,235,0.45); line-height: 1.4; }
+
+.race-week-banner {
+  margin-top: 3rem;
+  padding: 2.5rem 2rem;
+  border: 1px solid var(--accent);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.race-week-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(212,64,26,0.08) 0%, transparent 60%);
+}
+
+.race-tag { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 500; margin-bottom: 0.5rem; }
+.race-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 3rem; text-transform: uppercase; line-height: 0.92; letter-spacing: -0.01em; }
+.race-date { font-size: 0.8rem; color: rgba(245,242,235,0.5); margin-top: 0.6rem; }
+.race-target { text-align: right; }
+.race-target-num { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 4rem; line-height: 1; color: var(--accent); }
+.race-target-label { font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(245,242,235,0.4); }
+
+.guidelines-section { padding: 6rem 3rem; max-width: 1200px; margin: 0 auto; }
+
+.guidelines-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+
+.guideline-list { display: flex; flex-direction: column; gap: 1.2rem; }
+
+.guideline-item {
+  display: flex;
+  gap: 1.2rem;
+  align-items: flex-start;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid var(--track);
+}
+
+.guideline-item:last-child { border-bottom: none; }
+
+.guideline-num { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 2rem; line-height: 1; color: var(--track); flex-shrink: 0; width: 40px; }
+.guideline-text strong { display: block; font-weight: 500; font-size: 0.9rem; margin-bottom: 0.2rem; }
+.guideline-text p { font-size: 0.82rem; color: var(--muted); }
+
+.tempo-table { background: var(--card); border: 1px solid var(--track); }
+
+.tempo-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--track);
+  font-size: 0.82rem;
+  align-items: center;
+}
+
+.tempo-row:last-child { border-bottom: none; }
+.tempo-row.header { background: var(--ink); color: var(--bg); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; }
+
+.tempo-bar { height: 4px; background: var(--track); border-radius: 2px; overflow: hidden; margin-top: 0.4rem; }
+.tempo-bar-fill { height: 100%; border-radius: 2px; background: var(--accent2); }
+
+/* ── LOGGER ── */
+.logger-section { padding: 6rem 3rem; background: var(--bg); border-top: 1px solid var(--track); }
+.logger-inner { max-width: 1200px; margin: 0 auto; }
+
+.logger-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 0.92;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  margin-bottom: 3rem;
+}
+
+.logger-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2.5rem; }
+
+.log-form { background: var(--card); border: 1px solid var(--track); padding: 2rem; display: flex; flex-direction: column; gap: 1.2rem; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+.form-group.full { grid-column: 1 / -1; }
+
+.form-group label { font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+
+.form-group input, .form-group select {
+  background: var(--bg);
+  border: 1px solid var(--track);
+  padding: 0.7rem 0.9rem;
+  font-family: 'Barlow', sans-serif;
+  font-size: 0.9rem;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.2s;
+  -webkit-appearance: none;
+}
+
+.form-group input:focus, .form-group select:focus { border-color: var(--accent); }
+
+.log-btn {
+  background: var(--ink);
+  color: var(--bg);
+  border: none;
+  padding: 0.9rem 1.5rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  align-self: flex-start;
+}
+
+.log-btn:hover { background: var(--accent); }
+.log-btn:active { transform: scale(0.98); }
+
+.log-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-content: start; }
+
+.stat-box { background: var(--card); border: 1px solid var(--track); padding: 1.5rem; }
+.stat-box.accent-box { background: var(--ink); border-color: var(--ink); }
+
+.stat-num { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 2.2rem; line-height: 1; color: var(--ink); }
+.accent-box .stat-num { color: var(--accent); }
+.stat-label { font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 0.4rem; }
+.accent-box .stat-label { color: rgba(245,242,235,0.4); }
+
+.log-list-wrap { background: var(--card); border: 1px solid var(--track); }
+
+.log-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--track);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.clear-btn {
+  background: none;
+  border: 1px solid var(--track);
+  padding: 0.3rem 0.8rem;
+  font-family: 'Barlow', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.clear-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+.log-list { max-height: 400px; overflow-y: auto; }
+
+.log-empty { padding: 3rem; text-align: center; color: var(--muted); font-size: 0.85rem; }
+
+.log-entry {
+  display: grid;
+  grid-template-columns: 90px 90px 80px 80px 1fr 32px;
+  align-items: center;
+  padding: 0.9rem 1.5rem;
+  border-bottom: 1px solid var(--track);
+  gap: 1rem;
+  transition: background 0.15s;
+}
+
+.log-entry:last-child { border-bottom: none; }
+.log-entry:hover { background: var(--bg); }
+
+.log-entry-date { font-size: 0.75rem; color: var(--muted); }
+
+.log-entry-type {
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 0.2rem 0.5rem;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.type-interval { background: rgba(212,64,26,0.1); color: var(--accent); }
+.type-rolig { background: rgba(42,110,63,0.1); color: var(--accent2); }
+.type-tempo { background: rgba(232,160,48,0.1); color: #b87a10; }
+.type-test { background: rgba(26,26,24,0.08); color: var(--ink); }
+.type-race { background: var(--accent); color: #fff; }
+
+.log-entry-dist { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1rem; }
+.log-entry-time { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 1rem; color: var(--ink); }
+.log-entry-note { font-size: 0.78rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.log-delete { background: none; border: none; color: var(--track); cursor: pointer; font-size: 1rem; line-height: 1; transition: color 0.2s; padding: 0; }
+.log-delete:hover { color: var(--accent); }
+
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink);
+  color: var(--bg);
+  padding: 0.8rem 1.5rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: all 0.3s;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes scrollLine { 0%, 100% { transform: scaleX(1); opacity: 1; } 50% { transform: scaleX(0.5); opacity: 0.4; } }
+
+@media (max-width: 768px) {
+  nav { padding: 1.5rem; }
+  .nav-links { display: none; }
+  .hero-content { padding: 0 1.5rem; }
+  .hero-cta { padding: 1.5rem; }
+  .section { padding: 4rem 1.5rem; }
+  .program-section { padding: 4rem 1.5rem; }
+  .tips-grid { grid-template-columns: 1fr; }
+  .guidelines-grid { grid-template-columns: 1fr; }
+  .week-item { grid-template-columns: 60px 1fr 1fr; gap: 0.5rem; }
+  .wk-num { font-size: 1.3rem; }
+  .session { padding: 0.7rem 0.8rem; }
+  .session-main { font-size: 0.9rem; }
+  .race-week-banner { grid-template-columns: 1fr; }
+  .race-target { text-align: left; }
+  footer { flex-direction: column; align-items: flex-start; }
+  .hero-stats { gap: 1.5rem; }
+  .hero-bg-number { font-size: 70vw; }
+  .logger-grid { grid-template-columns: 1fr; }
+  .log-entry { grid-template-columns: 70px 70px 60px 60px 1fr 28px; gap: 0.5rem; padding: 0.8rem 1rem; }
+  .log-entry-note { display: none; }
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-bg-number">20</div>
+  <nav>
+    <div class="nav-logo">RunFast 2026</div>
+    <ul class="nav-links">
+      <li><a href="#program">Program</a></li>
+      <li><a href="#guide">Vejledning</a></li>
+      <li><a href="#tempi">Tempi</a></li>
+      <li><a href="#logger" style="color:var(--accent)">Logger</a></li>
+    </ul>
+  </nav>
+  <div class="hero-content">
+    <div class="hero-eyebrow">17-ugers målrettet træningsplan</div>
+    <h1 class="hero-title">5 KM<br><em>Under 20</em></h1>
+    <div class="hero-stats">
+      <div><div class="hero-stat-value">23:00</div><div class="hero-stat-label">Nuværende tid</div></div>
+      <div class="hero-divider"></div>
+      <div><div class="hero-stat-value" style="color:var(--accent)">19:59</div><div class="hero-stat-label">Måltid</div></div>
+      <div class="hero-divider"></div>
+      <div><div class="hero-stat-value">17</div><div class="hero-stat-label">Uger til race</div></div>
+      <div class="hero-divider"></div>
+      <div><div class="hero-stat-value">2</div><div class="hero-stat-label">Dage/uge</div></div>
+    </div>
+  </div>
+  <div class="hero-cta">
+    <span class="hero-cta-text">Start: 21. april 2026 &nbsp;·&nbsp; Race day: 15. august 2026</span>
+    <div class="scroll-hint"><div class="scroll-line"></div><span>Scroll ned</span></div>
+  </div>
+</section>
+
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span>Interval</span><span class="accent">◆</span><span>Tempo</span><span class="accent">◆</span><span>5K under 20 min</span><span class="accent">◆</span><span>17 uger</span><span class="accent">◆</span><span>21. april – 15. august</span><span class="accent">◆</span><span>2 dage om ugen</span><span class="accent">◆</span><span>Interval</span><span class="accent">◆</span><span>Tempo</span><span class="accent">◆</span><span>5K under 20 min</span><span class="accent">◆</span><span>17 uger</span><span class="accent">◆</span><span>21. april – 15. august</span><span class="accent">◆</span><span>2 dage om ugen</span><span class="accent">◆</span>
+  </div>
+</div>
+
+<div class="section reveal" id="progress">
+  <div class="section-label">Din rejse</div>
+  <h2 class="section-title">Fra 23<br>til under 20</h2>
+  <div class="progress-strip">
+    <div class="progress-time"><div class="time-num">23:00</div><div class="time-label">Nu — april 2026</div></div>
+    <div class="arrow-icon">→</div>
+    <div class="progress-time"><div class="time-num goal">19:59</div><div class="time-label">Mål — 15. aug 2026</div></div>
+  </div>
+  <div class="progress-bar-section">
+    <div class="pb-meta"><span>Start</span><span id="pb-pct">0% gennemført</span><span>Race day</span></div>
+    <div class="pb-track"><div class="pb-fill" id="pb-fill"></div></div>
+  </div>
+  <div class="tips-grid">
+    <div class="tip-card reveal"><div class="tip-icon">⚡</div><div class="tip-title">Intervaldag</div><div class="tip-text">Hvert interval løbes i eller hurtigere end dit mål-km-tempo (~3:50–4:00/km). Her bygger du den fart, der skal til race day.</div></div>
+    <div class="tip-card reveal"><div class="tip-icon">🌿</div><div class="tip-title">Rolig tur</div><div class="tip-text">Den rolige tur bygger din aerobe base og sikrer restitution. Tempoet skal føles behageligt — du skal kunne snakke imens.</div></div>
+    <div class="tip-card reveal"><div class="tip-icon">🏁</div><div class="tip-title">Test-løb</div><div class="tip-text">Uge 8 og 14 er dedikeret til en fuld 5 km test. Brug dem til at mærke fremgangen og justere tempi fremad.</div></div>
+  </div>
+</div>
+
+<section class="program-section" id="program">
+  <div class="program-inner">
+    <div class="section-label">Ugeoversigt</div>
+    <h2 class="section-title reveal">Det fulde<br>program</h2>
+    <div class="phases-container" id="phases-container"></div>
+    <div class="race-week-banner reveal">
+      <div>
+        <div class="race-tag">Uge 17 — Taper &amp; Race</div>
+        <div class="race-title">Race Day<br>15. August</div>
+        <div class="race-date">Du har gjort arbejdet. Nu er det bare at løbe.</div>
+      </div>
+      <div class="race-target">
+        <div class="race-target-num">19:59</div>
+        <div class="race-target-label">Måltid</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="guidelines-section" id="guide">
+  <div class="section-label">Huskeliste</div>
+  <h2 class="section-title reveal">Vigtige<br>regler</h2>
+  <div class="guidelines-grid">
+    <div class="guideline-list reveal">
+      <div class="guideline-item"><div class="guideline-num">01</div><div class="guideline-text"><strong>Mindst 1 hviledag imellem</strong><p>Hold altid mindst én hviledag mellem din intervaldag og din rolige tur. Kroppen bygger sig stærkere i pausen.</p></div></div>
+      <div class="guideline-item"><div class="guideline-num">02</div><div class="guideline-text"><strong>Fleksibilitet ved træthed</strong><p>Er du øm eller træt — tag en ekstra hviledag. Spring ikke et interval over midt i et sæt; finish det, eller udskyd hele sessionen.</p></div></div>
+      <div class="guideline-item"><div class="guideline-num">03</div><div class="guideline-text"><strong>Test dig selv månedligt</strong><p>Brug test-løbene i uge 8 og 14 til at validere fremgangen og finjustere dine træningstmempi.</p></div></div>
+      <div class="guideline-item"><div class="guideline-num">04</div><div class="guideline-text"><strong>Taper-ugen er ikke spildt tid</strong><p>Uge 17 er bevidst rolig. Lette ben på race day er vigtigere end en ekstra hård session dagen før.</p></div></div>
+    </div>
+    <div class="reveal" id="tempi">
+      <div class="section-label" style="margin-bottom:1.2rem">Tempo guide</div>
+      <div class="tempo-table">
+        <div class="tempo-row header"><span>Type</span><span>Min/km</span><span>Intensitet</span></div>
+        <div class="tempo-row"><span>Race-tempo</span><span style="font-weight:500;color:var(--accent)">3:59/km</span><div><div style="font-size:0.7rem;color:var(--muted)">Høj</div><div class="tempo-bar"><div class="tempo-bar-fill" style="width:90%;background:var(--accent)"></div></div></div></div>
+        <div class="tempo-row"><span>Interval</span><span>3:45–4:00</span><div><div style="font-size:0.7rem;color:var(--muted)">Høj</div><div class="tempo-bar"><div class="tempo-bar-fill" style="width:85%;background:var(--accent)"></div></div></div></div>
+        <div class="tempo-row"><span>Tempotur</span><span>4:10–4:30</span><div><div style="font-size:0.7rem;color:var(--muted)">Middel-høj</div><div class="tempo-bar"><div class="tempo-bar-fill" style="width:65%;background:#e8a030"></div></div></div></div>
+        <div class="tempo-row"><span>Rolig tur</span><span>6:00–6:30</span><div><div style="font-size:0.7rem;color:var(--muted)">Lav</div><div class="tempo-bar"><div class="tempo-bar-fill" style="width:30%"></div></div></div></div>
+        <div class="tempo-row"><span>Let interval</span><span>4:30–5:00</span><div><div style="font-size:0.7rem;color:var(--muted)">Middel</div><div class="tempo-bar"><div class="tempo-bar-fill" style="width:48%"></div></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="logger-section" id="logger">
+  <div class="logger-inner">
+    <div class="section-label" style="color:var(--accent)">Din træningslog</div>
+    <h2 class="logger-title">Log et løb</h2>
+    <div class="logger-grid">
+      <div class="log-form-wrap reveal">
+        <div class="log-form">
+          <div class="form-row">
+            <div class="form-group"><label>Dato</label><input type="date" id="log-date"></div>
+            <div class="form-group"><label>Type</label><select id="log-type"><option value="interval">Interval</option><option value="rolig">Rolig tur</option><option value="tempo">Tempotur</option><option value="test">Test-løb</option><option value="race">Race</option></select></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Distance (km)</label><input type="number" id="log-dist" placeholder="5.0" step="0.1" min="0"></div>
+            <div class="form-group"><label>Tid (mm:ss)</label><input type="text" id="log-time" placeholder="23:45"></div>
+          </div>
+          <div class="form-group full"><label>Note (valgfri)</label><input type="text" id="log-note" placeholder="Føltes godt, vejr var fint..."></div>
+          <button class="log-btn" id="log-submit">Gem løb →</button>
+        </div>
+      </div>
+      <div class="log-stats reveal">
+        <div class="stat-box"><div class="stat-num" id="stat-total">0</div><div class="stat-label">Løb logget</div></div>
+        <div class="stat-box"><div class="stat-num" id="stat-km">0 km</div><div class="stat-label">Total distance</div></div>
+        <div class="stat-box"><div class="stat-num" id="stat-best">—</div><div class="stat-label">Bedste 5K test</div></div>
+        <div class="stat-box accent-box"><div class="stat-num" id="stat-streak">0</div><div class="stat-label">Uger med løb</div></div>
+      </div>
+    </div>
+    <div class="log-list-wrap reveal">
+      <div class="log-list-header"><span>Historik</span><button class="clear-btn" id="clear-log">Ryd alt</button></div>
+      <div class="log-list" id="log-list">
+        <div class="log-empty" id="log-empty">Ingen løb logget endnu. Kom i gang! 🏃</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">Run<span>Fast</span> 2026</div>
+  <div class="footer-note">Start 21. april · Race day 15. august · 17 uger · 2 dage/uge</div>
+</footer>
+
+<style>
+footer {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-brand { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 1.5rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.footer-brand span { color: var(--accent); }
+.footer-note { font-size: 0.72rem; color: rgba(245,242,235,0.3); }
+</style>
+
+<script>
+const startDate = new Date('2026-04-21');
+
+function addDays(d, n) { const r = new Date(d); r.setDate(r.getDate() + n); return r; }
+function fmtDate(d) { return d.toLocaleDateString('da-DK', { day: 'numeric', month: 'short' }); }
+
+const phases = [
+  {
+    name: 'Fase 1 — Opbygning', weeksLabel: 'Uge 1–5', focus: 'Vænne kroppen til at løbe hurtigere',
+    weeks: [
+      { w:1, a:{t:'interval',tag:'Interval',main:'4 × 800m',detail:'Målpas ~3:50–4:00/km · 2 min pause · Opvarm 10 min'}, b:{t:'rolig',tag:'Rolig tur',main:'4–5 km',detail:'~6:00–6:30/km · Skal kunne snakke imens'} },
+      { w:2, a:{t:'interval',tag:'Interval',main:'4 × 800m',detail:'Målpas ~3:50–4:00/km · 2 min pause · Opvarm 10 min'}, b:{t:'rolig',tag:'Rolig tur',main:'4–5 km',detail:'~6:00–6:30/km · Forsøg at holde stabilt tempo'} },
+      { w:3, a:{t:'interval',tag:'Interval',main:'4 × 800m',detail:'Prøv at holde ~3:50/km · 2 min pause'}, b:{t:'rolig',tag:'Rolig tur',main:'5 km',detail:'~6:00/km · Fokus på rolig vejrtrækning'} },
+      { w:4, a:{t:'interval',tag:'Interval',main:'5 × 800m',detail:'Målpas ~3:50/km · 90 sek pause — en ekstra gentagelse'}, b:{t:'rolig',tag:'Rolig tur',main:'5 km',detail:'~5:50–6:00/km · Sæt lidt ekstra tryk de sidste 5 min'} },
+      { w:5, a:{t:'interval',tag:'Interval',main:'5 × 800m',detail:'Målpas ~3:50/km · 90 sek pause'}, b:{t:'rolig',tag:'Rolig tur',main:'5–6 km',detail:'~5:50/km · Løb komfortabelt'} },
+    ]
+  },
+  {
+    name: 'Fase 2 — Intensivering', weeksLabel: 'Uge 6–11', focus: 'Intervallerne vokser — 90 sek pause',
+    weeks: [
+      { w:6, a:{t:'interval',tag:'Interval',main:'5 × 1000m',detail:'Målpas ~3:50/km · 90 sek pause'}, b:{t:'rolig',tag:'Rolig + tempo',main:'5–6 km',detail:'Afslut de sidste 10 min ~4:30–5:00/km'} },
+      { w:7, a:{t:'interval',tag:'Interval',main:'3 × 1600m',detail:'Målpas ~3:50/km · 90 sek pause — længere gentagelser'}, b:{t:'rolig',tag:'Rolig + tempo',main:'6 km',detail:'Afslut de sidste 10 min ~4:30/km'} },
+      { w:8, a:{t:'interval',tag:'Interval',main:'5 × 1000m',detail:'Målpas ~3:50/km · 90 sek pause'}, b:{t:'race',tag:'🏁 Test-løb',main:'5 km fuld indsats',detail:'Løb din bedste tid — mærk fremgangen'} },
+      { w:9, a:{t:'interval',tag:'Interval',main:'3 × 1600m',detail:'Prøv at presse til ~3:45/km · 90 sek pause'}, b:{t:'rolig',tag:'Rolig + tempo',main:'6 km',detail:'Afslut ~4:30/km · Følges med vejret'} },
+      { w:10, a:{t:'interval',tag:'Interval',main:'5 × 1000m',detail:'Målpas ~3:45–3:50/km · 90 sek pause'}, b:{t:'rolig',tag:'Rolig + tempo',main:'6 km',detail:'Afslut de sidste 10 min hårdt ~4:20/km'} },
+      { w:11, a:{t:'interval',tag:'Interval',main:'4 × 1200m',detail:'Målpas ~3:45/km · 2 min pause — preview på fase 3'}, b:{t:'rolig',tag:'Tempotur',main:'4 km hårdt',detail:'~4:15–4:30/km · Ubehageligt men kontrollerbart'} },
+    ]
+  },
+  {
+    name: 'Fase 3 — Skarpning', weeksLabel: 'Uge 12–16', focus: 'Høj kvalitet, lavere volumen',
+    weeks: [
+      { w:12, a:{t:'taper',tag:'Interval',main:'4 × 1200m',detail:'Målpas 3:45–3:50/km · 2 min pause'}, b:{t:'rolig',tag:'Tempotur',main:'3–4 km hårdt',detail:'~4:10–4:20/km · Klart ubehageligt'} },
+      { w:13, a:{t:'taper',tag:'Interval',main:'4 × 1200m',detail:'Pres til 3:45/km · 2 min pause'}, b:{t:'rolig',tag:'Tempotur',main:'4 km hårdt',detail:'~4:10/km · Du er klar til dette nu'} },
+      { w:14, a:{t:'taper',tag:'Interval',main:'3 × 1200m',detail:'Målpas ~3:45/km · Let — forbered test'}, b:{t:'race',tag:'🏁 Test-løb',main:'5 km fuld indsats',detail:'Du burde nu ligge tæt på 21 min'} },
+      { w:15, a:{t:'taper',tag:'Interval',main:'4 × 1000m',detail:'Målpas 3:45/km · 90 sek pause · Skarp og præcis'}, b:{t:'rolig',tag:'Tempotur',main:'3 km hårdt',detail:'~4:05–4:15/km · Race pace-fornemmelse'} },
+      { w:16, a:{t:'taper',tag:'Interval',main:'3 × 1000m',detail:'Race-tempo 3:59/km · 90 sek pause · Sæt race-følelsen'}, b:{t:'rolig',tag:'Let tur',main:'3 km roligt',detail:'~6:00/km · Hvil benene op til race week'} },
+    ]
+  }
+];
+
+const container = document.getElementById('phases-container');
+phases.forEach(phase => {
+  const block = document.createElement('div');
+  block.className = 'phase-block reveal';
+  const head = document.createElement('div');
+  head.className = 'phase-head';
+  head.innerHTML = `<div class="phase-name">${phase.name}</div><div class="phase-weeks-label">${phase.weeksLabel}</div><div class="phase-focus">${phase.focus}</div>`;
+  block.appendChild(head);
+  const list = document.createElement('div');
+  list.className = 'weeks-list';
+  phase.weeks.forEach(wk => {
+    const ws = addDays(startDate, (wk.w - 1) * 7);
+    const row = document.createElement('div');
+    row.className = 'week-item';
+    row.innerHTML = `
+      <div class="wk-label"><div class="wk-num">W${wk.w}</div><div class="wk-date">${fmtDate(ws)}</div></div>
+      <div class="session ${wk.a.t}"><div class="session-tag">${wk.a.tag}</div><div class="session-main">${wk.a.main}</div><div class="session-detail">${wk.a.detail}</div></div>
+      <div class="session ${wk.b.t}"><div class="session-tag">${wk.b.tag}</div><div class="session-main">${wk.b.main}</div><div class="session-detail">${wk.b.detail}</div></div>
+    `;
+    list.appendChild(row);
+  });
+  block.appendChild(list);
+  container.appendChild(block);
+});
+
+function updateProgress() {
+  const now = new Date();
+  const start = new Date('2026-04-21');
+  const end = new Date('2026-08-15');
+  let pct = Math.max(0, Math.min(100, ((now - start) / (end - start)) * 100));
+  document.getElementById('pb-fill').style.width = pct + '%';
+  document.getElementById('pb-pct').textContent = Math.round(pct) + '% gennemført';
+}
+setTimeout(updateProgress, 500);
+
+const STORAGE_KEY = 'runfast_log';
+function getLogs() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch { return []; } }
+function saveLogs(logs) { localStorage.setItem(STORAGE_KEY, JSON.stringify(logs)); }
+function typeClass(t) { return { interval:'type-interval', rolig:'type-rolig', tempo:'type-tempo', test:'type-test', race:'type-race' }[t] || 'type-rolig'; }
+function typeLabel(t) { return { interval:'Interval', rolig:'Rolig', tempo:'Tempo', test:'Test', race:'Race 🏁' }[t] || t; }
+function parseTime(s) { const m = s.match(/^(\d{1,2}):(\d{2})$/); if (!m) return null; return parseInt(m[1]) * 60 + parseInt(m[2]); }
+function fmtSeconds(s) { if (!s) return '—'; const m = Math.floor(s / 60); const sec = s % 60; return m + ':' + String(sec).padStart(2,'0'); }
+
+function renderLogs() {
+  const logs = getLogs();
+  const list = document.getElementById('log-list');
+  list.innerHTML = '';
+  if (logs.length === 0) {
+    const d = document.createElement('div'); d.className = 'log-empty'; d.textContent = 'Ingen løb logget endnu. Kom i gang! 🏃'; list.appendChild(d);
+    updateStats(logs); return;
+  }
+  const sorted = [...logs].sort((a, b) => new Date(b.date) - new Date(a.date));
+  sorted.forEach(entry => {
+    const row = document.createElement('div'); row.className = 'log-entry';
+    const d = new Date(entry.date);
+    const dateStr = d.toLocaleDateString('da-DK', { day: 'numeric', month: 'short' });
+    row.innerHTML = `
+      <span class="log-entry-date">${dateStr}</span>
+      <span class="log-entry-type ${typeClass(entry.type)}">${typeLabel(entry.type)}</span>
+      <span class="log-entry-dist">${entry.dist ? entry.dist + ' km' : '—'}</span>
+      <span class="log-entry-time">${entry.time ? fmtSeconds(entry.time) : '—'}</span>
+      <span class="log-entry-note">${entry.note || ''}</span>
+      <button class="log-delete" data-id="${entry.id}" title="Slet">✕</button>
+    `;
+    list.appendChild(row);
+  });
+  list.querySelectorAll('.log-delete').forEach(btn => {
+    btn.addEventListener('click', () => { saveLogs(getLogs().filter(l => l.id !== btn.dataset.id)); renderLogs(); showToast('Løb slettet'); });
+  });
+  updateStats(logs);
+}
+
+function updateStats(logs) {
+  document.getElementById('stat-total').textContent = logs.length;
+  const totalKm = logs.reduce((sum, l) => sum + (parseFloat(l.dist) || 0), 0);
+  document.getElementById('stat-km').textContent = totalKm.toFixed(1) + ' km';
+  const tests = logs.filter(l => (l.type === 'test' || l.type === 'race') && l.time && parseFloat(l.dist) >= 4.8);
+  document.getElementById('stat-best').textContent = tests.length > 0 ? fmtSeconds(Math.min(...tests.map(l => l.time))) : '—';
+  const weeks = new Set(logs.map(l => { const d = new Date(l.date); const jan1 = new Date(d.getFullYear(), 0, 1); return Math.ceil(((d - jan1) / 86400000 + jan1.getDay() + 1) / 7); }));
+  document.getElementById('stat-streak').textContent = weeks.size;
+}
+
+function showToast(msg) {
+  let t = document.querySelector('.toast');
+  if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
+  t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+const logDateInput = document.getElementById('log-date');
+const today = new Date().toISOString().split('T')[0];
+logDateInput.value = today;
+
+document.getElementById('log-submit').addEventListener('click', () => {
+  const date = document.getElementById('log-date').value;
+  const type = document.getElementById('log-type').value;
+  const dist = document.getElementById('log-dist').value;
+  const timeRaw = document.getElementById('log-time').value.trim();
+  const note = document.getElementById('log-note').value.trim();
+  if (!date) { showToast('Vælg en dato'); return; }
+  const timeSec = timeRaw ? parseTime(timeRaw) : null;
+  if (timeRaw && timeSec === null) { showToast('Ugyldig tid — brug mm:ss'); return; }
+  const logs = getLogs();
+  logs.push({ id: Date.now().toString(), date, type, dist: dist ? parseFloat(dist) : null, time: timeSec, note });
+  saveLogs(logs); renderLogs();
+  document.getElementById('log-dist').value = '';
+  document.getElementById('log-time').value = '';
+  document.getElementById('log-note').value = '';
+  document.getElementById('log-date').value = today;
+  showToast('Løb gemt ✓');
+});
+
+document.getElementById('clear-log').addEventListener('click', () => {
+  if (confirm('Er du sikker på du vil slette alle løb?')) { saveLogs([]); renderLogs(); showToast('Log ryddet'); }
+});
+
+renderLogs();
+
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) { setTimeout(() => entry.target.classList.add('visible'), i * 60); observer.unobserve(entry.target); }
+  });
+}, { threshold: 0.1 });
+revealEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
